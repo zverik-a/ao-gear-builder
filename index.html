@@ -8,7 +8,7 @@
 <script>
 // in a function: the page written over this one declares its own globals
 (async () => {
-  const key = Uint8Array.from(atob('XP3Pq/bdBPI6G6VihSjdaSDCXN7GxbwgzNnGCM5ZgVIES8BlJNNz4a4chYLghF6YLpF4KKJqWPjSZiOarJP/iw=='), c => c.charCodeAt(0));
+  const key = Uint8Array.from(atob('S21XUGeXF66LqTho9CMuuDyHI4W4QYBRfkfc3nTwWjcINgt2f85kVDO2uqrfq0WFhu8xejSttZ05AhjtRUzQPw=='), c => c.charCodeAt(0));
   const bytes = new Uint8Array(await (await fetch('index.asset', { cache: 'no-cache' })).arrayBuffer());
   for (let i = 0; i < bytes.length; i++) bytes[i] ^= key[i % key.length];
   const page = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
